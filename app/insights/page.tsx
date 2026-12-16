@@ -10,7 +10,6 @@ import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { ValidationChecklist } from "@/components/home/ValidationChecklist";
 import { images } from "@/content/images";
 import { article } from "@/content/checklist";
-import { site } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Insights",
@@ -25,7 +24,6 @@ const beliefs = [
 ];
 
 export default function InsightsPage() {
-  const medium = site.socials.find((s) => s.label === "Medium");
   return (
     <>
       <PageHero
@@ -93,17 +91,6 @@ export default function InsightsPage() {
               </StaggerItem>
             ))}
           </Stagger>
-          {medium && (
-            <Reveal className="mx-auto mt-14 max-w-2xl rounded-[1.75rem] bg-ivory/[0.06] p-8 text-center ring-1 ring-ivory/10">
-              <p className="font-display text-2xl font-semibold text-ivory">More writing on Medium</p>
-              <p className="mt-2 text-navy-200">Follow along for more of my writing on data and analysis.</p>
-              <div className="mt-6">
-                <Button href={medium.href} external variant="light" icon="external">
-                  Visit my Medium
-                </Button>
-              </div>
-            </Reveal>
-          )}
         </Container>
       </Section>
     </>

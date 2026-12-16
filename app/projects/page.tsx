@@ -4,6 +4,7 @@ import { Section } from "@/components/ui/Section";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ProjectCard } from "@/components/projects/ProjectCard";
+import { Button } from "@/components/ui/Button";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { images } from "@/content/images";
 import { projects } from "@/content/projects";
@@ -63,6 +64,11 @@ export default function ProjectsPage() {
             title="The originals, plus a *closer* look"
             intro="Each case study shows the dashboard exactly as I built it in Power BI. Alongside it, key figures are redrawn as clean charts so they are easy to read on any screen."
           />
+          <Reveal className="mt-10 flex justify-center">
+            <Button href="https://www.datascienceportfol.io/tinuolaodeyemii" external icon="external" variant="secondary">
+              Also on Data Science Portfolio
+            </Button>
+          </Reveal>
         </Container>
       </Section>
     </>
