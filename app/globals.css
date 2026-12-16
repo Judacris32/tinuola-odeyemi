@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ease-report: cubic-bezier(0.22, 1, 0.36, 1);
+  --header-h: 92px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-ivory font-sans text-ink antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+  ::selection {
+    @apply bg-amber text-navy;
+  }
+  :focus-visible {
+    outline: 2px solid #f08a24;
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+}
+
+@layer components {
+  /* highlighter-marker accent for light backgrounds */
+  .accent-marker {
+    @apply font-display italic;
+    background-image: linear-gradient(transparent 58%, rgba(240, 138, 36, 0.38) 58%, rgba(240, 138, 36, 0.38) 92%, transparent 92%);
+    padding: 0 0.12em;
+    margin: 0 -0.04em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+  /* gradient accent for dark backgrounds and photos */
+  .accent-glow {
+    @apply font-display italic;
+    background: linear-gradient(100deg, #f7b56e 0%, #f08a24 45%, #fde8d4 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    padding-right: 0.06em;
+  }
+  .hover-swap {
+    transition: background-color 0.45s var(--ease-report), color 0.45s var(--ease-report), border-color 0.45s var(--ease-report);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
